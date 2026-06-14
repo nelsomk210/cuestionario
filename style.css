@@ -1,0 +1,226 @@
+/* ==========================================
+   CONFIGURACIÓN GENERAL Y ESTILOS BASE
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0b0c10;
+    color: #c5c6c7;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    overflow-x: hidden;
+    /* Fondo con un sutil gradiente y patrón oscuro */
+    background-image: radial-gradient(circle at 50% 50%, #1f2833 0%, #0b0c10 80%);
+}
+
+.container {
+    max-width: 900px;
+    width: 100%;
+    background: rgba(26, 26, 36, 0.65);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    animation: fadeInContainer 1s ease-out;
+}
+
+/* ==========================================
+   BLOQUES DE PREGUNTAS (CON IMÁGENES DE FONDO)
+   ========================================== */
+.bloque {
+    margin-bottom: 3rem;
+    padding: 2rem;
+    background: #11141a;
+    border-radius: 16px;
+    border-left: 5px solid #66fcf1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.2);
+    animation: slideInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Retraso en animaciones para efecto cascada */
+.bloque:nth-child(1) { animation-delay: 0.2s; }
+.bloque:nth-child(2) { animation-delay: 0.4s; }
+.bloque:nth-child(3) { animation-delay: 0.6s; }
+
+/* ==========================================
+   ELEMENTOS ARRASTRABLES (PREGUNTAS)
+   ========================================== */
+.pregunta {
+    background: linear-gradient(135deg, #1f2833 0%, #2c3b4e 100%);
+    color: #66fcf1;
+    padding: 1.2rem;
+    border-radius: 10px;
+    cursor: grab;
+    font-weight: 600;
+    font-size: 1.1rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    border: 1px solid rgba(102, 252, 241, 0.2);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s;
+    position: relative;
+    z-index: 2;
+}
+
+.pregunta:active {
+    cursor: grabbing;
+    transform: scale(0.98);
+}
+
+.pregunta:hover {
+    background: linear-gradient(135deg, #25313f 0%, #34465d 100%);
+    box-shadow: 0 0 15px rgba(102, 252, 241, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Impregnando imágenes temáticas mediante pseudo-elementos avanzados */
+.bloque::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 250px;
+    height: 100%;
+    opacity: 0.12;
+    background-size: cover;
+    background-position: center;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    mask-image: linear-gradient(to left, rgba(0,0,0,1) 30%, rgba(0,0,0,0));
+    -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 30%, rgba(0,0,0,0));
+}
+
+/* Imágenes específicas para cada bloque */
+.bloque:nth-child(1)::before { background-image: url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=500'); } /* Matemáticas/Cálculo */
+.bloque:nth-child(2)::before { background-image: url('https://images.unsplash.com/photo-1509228468518-180dd4864904?q=80&w=500'); } /* Números/Abstracto */
+.bloque:nth-child(3)::before { background-image: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=500'); } /* Mapas/Geografía */
+
+.bloque:hover::before {
+    opacity: 0.25; /* La imagen resalta elegantemente cuando pasas el mouse sobre el bloque */
+}
+
+/* ==========================================
+   ZONAS DE SOLTAR (RESPUESTAS)
+   ========================================== */
+.respuesta {
+    background: rgba(31, 40, 51, 0.4);
+    border: 2px dashed #455a64;
+    padding: 1.2rem;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 500;
+    color: #8a9ba8;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    min-height: 62px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Estado cuando el elemento se posiciona sobre la respuesta */
+.respuesta.over {
+    background: rgba(102, 252, 241, 0.08);
+    border-color: #66fcf1;
+    color: #66fcf1;
+    box-shadow: 0 0 20px rgba(102, 252, 241, 0.2);
+    transform: scale(1.01);
+}
+
+/* Cuando la pregunta ya está dentro de la respuesta */
+.respuesta .pregunta {
+    width: 100%;
+    margin: 0;
+    animation: dropIn 0.3s ease-out forwards;
+}
+
+/* ==========================================
+   BOTÓN FINALIZAR Y RESULTADO
+   ========================================== */
+button {
+    display: block;
+    width: 100%;
+    background: linear-gradient(90deg, #45a29e 0%, #66fcf1 100%);
+    color: #0b0c10;
+    border: none;
+    padding: 1.2rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(102, 252, 241, 0.3);
+    transition: all 0.4s ease;
+    margin-top: 2rem;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(102, 252, 241, 0.5);
+    filter: brightness(1.1);
+}
+
+button:active {
+    transform: translateY(-1px);
+}
+
+#resultado {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    min-height: 40px;
+    text-shadow: 0 0 10px rgba(102, 252, 241, 0.6);
+    transition: all 0.5s ease;
+}
+
+/* ==========================================
+   ANIMACIONES (KEYFRAMES)
+   ========================================== */
+@keyframes fadeInContainer {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes dropIn {
+    0% {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
